@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ranger Alert — Real-Time Fire Lead Intelligence</title>
+<meta name="description" content="Real-time, verified structure-fire leads for restoration and claims professionals. Property and owner data attached. Houston &amp; Austin — one Texas subscription.">
+<meta property="og:title" content="Ranger Alert — Real-Time Fire Lead Intelligence">
+<meta property="og:description" content="Be first to every structure fire. Verified leads with property and owner data, in seconds.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.rangeralert.com">
+<link rel="canonical" href="https://www.rangeralert.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #071625;
+    --surface: #13243A;
+    --surface-2: #1B2F47;
+    --border: #1F3A52;
+    --border-strong: #2A4968;
+    --text: #F2F0ED;
+    --text-dim: #C9D4DF;
+    --muted: #94A7B8;
+    --muted-2: #6F8699;
+    --accent: #ED1C24;
+    --accent-hover: #F24349;
+    --cyan: #3A9EC2;
+    --success: #4ADE80;
+    --sev-major: #F87171;
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(7, 22, 37, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+  .brand svg { width: 30px; height: 30px; }
+  .nav-cta {
+    background: var(--accent); color: #fff; font-weight: 600; font-size: 14px;
+    padding: 9px 18px; border-radius: 12px; transition: background 0.15s;
+  }
+  .nav-cta:hover { background: var(--accent-hover); }
+
+  /* Hero */
+  .hero { padding: 84px 0 72px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+  .hero h1 {
+    font-size: clamp(38px, 5.4vw, 58px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero p.sub { margin-top: 18px; font-size: 17.5px; color: var(--muted); max-width: 46ch; }
+  .hero-ctas { margin-top: 30px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    background: var(--accent); color: #fff; font-weight: 700; font-size: 15.5px;
+    padding: 15px 26px; border-radius: var(--radius); display: inline-flex; align-items: center; gap: 9px;
+    transition: background 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-ghost {
+    color: var(--text-dim); font-weight: 600; font-size: 15px;
+    padding: 15px 22px; border-radius: var(--radius); border: 1px solid var(--border-strong);
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .btn-ghost:hover { border-color: var(--muted-2); color: var(--text); }
+  .hero-note { margin-top: 16px; font-size: 13px; color: var(--muted-2); }
+
+  /* Phone mockup */
+  .phone-col { display: flex; justify-content: center; }
+  .phone {
+    width: 320px; border-radius: 42px; border: 1px solid var(--border-strong);
+    background: linear-gradient(180deg, #0A1B2E 0%, var(--bg) 100%);
+    padding: 14px; box-shadow: 0 40px 80px -32px rgba(0,0,0,0.7), 0 0 0 8px rgba(19,36,58,0.45);
+  }
+  .phone-screen { border-radius: 30px; overflow: hidden; background: var(--bg); border: 1px solid var(--border); }
+  .app-head { padding: 16px 16px 12px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+  .app-head .city { font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+  .app-head .live { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--success); text-transform: uppercase; letter-spacing: 0.08em; }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  .lead-card { margin: 11px 12px 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 14px; }
+  .lead-card:last-child { margin-bottom: 13px; }
+  .lead-top { display: flex; align-items: center; gap: 8px; }
+  .tier {
+    font-size: 10.5px; font-weight: 800; padding: 2.5px 8px; border-radius: 6px; letter-spacing: 0.04em;
+  }
+  .tier-a { background: rgba(237,28,36,0.16); color: var(--accent-hover); border: 1px solid rgba(237,28,36,0.35); }
+  .tier-b { background: rgba(58,158,194,0.13); color: var(--cyan); border: 1px solid rgba(58,158,194,0.3); }
+  .sev { font-size: 11px; font-weight: 700; color: var(--sev-major); }
+  .lead-time { margin-left: auto; font-size: 11px; color: var(--muted-2); }
+  .lead-addr { margin-top: 8px; font-weight: 700; font-size: 14.5px; letter-spacing: -0.01em; }
+  .lead-meta { margin-top: 4px; font-size: 12px; color: var(--muted); }
+  .lead-owner { margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 12px; }
+  .lead-owner .k { color: var(--muted-2); }
+  .lead-owner .v { color: var(--text-dim); font-weight: 600; }
+
+  /* Sections */
+  section { padding: 76px 0; }
+  .kicker { font-size: 12.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-hover); }
+  h2.title { margin-top: 10px; font-size: clamp(28px, 3.6vw, 38px); font-weight: 800; letter-spacing: -0.03em; }
+  p.lede { margin-top: 12px; color: var(--muted); font-size: 16.5px; max-width: 60ch; }
+
+  .steps { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 24px; }
+  .step .num { font-size: 13px; font-weight: 800; color: var(--muted-2); }
+  .step h3 { margin-top: 10px; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+  .step p { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
+
+  .features { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .feature { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+  .feature h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+  .feature p { margin-top: 7px; font-size: 13.5px; color: var(--muted); }
+  .feature .bar { width: 34px; height: 3px; border-radius: 2px; background: var(--accent); margin-bottom: 14px; }
+
+  /* Pricing */
+  .pricing-card {
+    margin-top: 44px; max-width: 460px;
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 20px; padding: 34px;
+  }
+  .pricing-card .market { font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); }
+  .price-row { margin-top: 12px; display: flex; align-items: baseline; gap: 8px; }
+  .price { font-size: 54px; font-weight: 800; letter-spacing: -0.04em; }
+  .per { color: var(--muted); font-size: 16px; }
+  .pricing-card ul { margin-top: 20px; list-style: none; }
+  .pricing-card li { padding: 8px 0; font-size: 14.5px; color: var(--text-dim); border-bottom: 1px solid var(--border); display: flex; gap: 10px; }
+  .pricing-card li:last-child { border-bottom: none; }
+  .check { color: var(--success); font-weight: 800; }
+  .pricing-card .btn-primary { width: 100%; justify-content: center; margin-top: 22px; }
+  .pricing-note { margin-top: 14px; font-size: 12.5px; color: var(--muted-2); }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--border); padding: 36px 0 48px; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--muted-2); }
+  .foot-links { display: flex; gap: 22px; }
+  .foot-links a { color: var(--muted); font-weight: 600; }
+  .foot-links a:hover { color: var(--text-dim); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding: 56px 0 48px; text-align: center; }
+    .hero p.sub { margin-left: auto; margin-right: auto; }
+    .hero-ctas { justify-content: center; }
+    .steps, .features { grid-template-columns: 1fr; }
+    section { padding: 56px 0; }
+    .pricing-card { margin-left: auto; margin-right: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 375 375" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#ED1C24" d="M273.7 191.3c-51.8 29.5-85.5 63.3-98.2 98.7a91 91 0 0 0-5.3 23.8c-1 11.4 7.9 21.3 19.3 21.5h.4c2.1 0 4.2-.1 6.3-.3l3.2-.3.5-.1h-.2c-1.4.3 2.3-.2.2 0 4-.7 7.8-1.3 11.7-2.3 4-1 8-2.2 11.9-3.6 1.7-.6 3.4-1.3 5.1-2h.1l1.8-.8 2.6-1.2h.1c7.8-3.7 15-8.5 21.1-14.5a107 107 0 0 0 16.9-22.2l1.7-2.9c15.2-28.5 16.3-63.7.2-94.1ZM185.1 37.5a7.4 7.4 0 0 0-.2 6.4 102 102 0 0 1 8.1 65.8c-6.2 27.9-25.1 48.2-45.3 67.1-9.2 8.7-18.5 17.4-26.4 27.4v0h-.1l.1-.1-1 1.4-1.1 1.5c-1 1.3-1.9 2.7-2.8 4.1a91 91 0 0 0-10.5 22c-2.6 12.7-1.7 27 3.7 38.9a137 137 0 0 0 13.3 24.6l1 1.3.6.9v0l.7.8c.3.5.7.9 1 1.3 3.1 3.8 6.5 7.4 10.1 10.7 1.1 1 2.2 2 3.4 2.9l1.5 1.3v0c1.6 1.2 3.3 2.4 5 3.5 1.2.8 2.4 1.5 3.6 2.2a112 112 0 0 1 7-41.8c8-22.4 23-44 44.6-64.2 33.6-31.7 41.1-82.3 18-122.3ZM177 96a86 86 0 0 1-14.3 38c-2 3-2.9 4.1-5.1 6.8a171 171 0 0 1-6.6 7.4c-4.6 4.9-9.4 9.5-14.2 14.1-20 18.9-40.2 38.3-47.6 65.8l-.1.3c-.6 2.2-3.9 1.6-3.7-.7 1.4-13.6 5.6-27.1 12.9-39.8 0 0 69.8-88 73.9-128.2A85 85 0 0 1 177 96"/></svg>
+      Ranger Alert
+    </a>
+    <a class="nav-cta" href="https://apps.apple.com/app/id6763807357">Get the app</a>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div>
+    <h1>Be first to every <span class="accent">structure fire.</span></h1>
+    <p class="sub">
+      Real-time, verified structure-fire leads for restoration and claims
+      professionals — with the property record and owner details attached.
+      Houston &amp; Austin, one Texas subscription.
+    </p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="https://apps.apple.com/app/id6763807357">Download on the App&nbsp;Store</a>
+      <a class="btn-ghost" href="#pricing">See pricing</a>
+    </div>
+    <p class="hero-note">iPhone app · built for teams in the field</p>
+  </div>
+  <div class="phone-col">
+    <div class="phone" role="img" aria-label="Ranger Alert app showing a live feed of fire leads">
+      <div class="phone-screen">
+        <div class="app-head">
+          <span class="city">Houston</span>
+          <span class="live"><span class="live-dot"></span>Live</span>
+        </div>
+        <div class="lead-card">
+          <div class="lead-top">
+            <span class="tier tier-a">TIER A</span>
+            <span class="sev">2-Alarm</span>
+            <span class="lead-time">2 min ago</span>
+          </div>
+          <div class="lead-addr">4118 Bellfort Ave</div>
+          <div class="lead-meta">Single Family · Working structure fire</div>
+          <div class="lead-owner">
+            <span><span class="k">Owner</span>&nbsp; <span class="v">On file</span></span>
+            <span><span class="k">Appraised</span>&nbsp; <span class="v">$412K</span></span>
+          </div>
+        </div>
+        <div class="lead-card">
+          <div class="lead-top">
+            <span class="tier tier-a">TIER A</span>
+            <span class="sev">Residential</span>
+            <span class="lead-time">14 min ago</span>
+          </div>
+          <div class="lead-addr">9207 Meadowglen Ln</div>
+          <div class="lead-meta">Townhome · Confirmed incident</div>
+          <div class="lead-owner">
+            <span><span class="k">Owner</span>&nbsp; <span class="v">On file</span></span>
+            <span><span class="k">Appraised</span>&nbsp; <span class="v">$268K</span></span>
+          </div>
+        </div>
+        <div class="lead-card">
+          <div class="lead-top">
+            <span class="tier tier-b">TIER B</span>
+            <span class="sev" style="color:#FB923C">Commercial</span>
+            <span class="lead-time">31 min ago</span>
+          </div>
+          <div class="lead-addr">1550 W 43rd St</div>
+          <div class="lead-meta">Strip center · Units on scene</div>
+          <div class="lead-owner">
+            <span><span class="k">Owner</span>&nbsp; <span class="v">On file</span></span>
+            <span><span class="k">Appraised</span>&nbsp; <span class="v">$1.1M</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">How it works</div>
+    <h2 class="title">From incident to your phone in seconds.</h2>
+    <p class="lede">While your competition waits for word of mouth, Ranger Alert puts the lead in your hand while the trucks are still on scene.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Detect</h3>
+        <p>Our proprietary detection network monitors Texas metros around the clock, surfacing structure fires the moment they break.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>Verify</h3>
+        <p>Every incident is checked, classified, and scored before it reaches you. No noise, no false alarms clogging your feed — A-tier means go.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>Act</h3>
+        <p>You get a push alert with the address, incident detail, property record, and owner information — everything your crew needs to be first at the door.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="background: rgba(19,36,58,0.35); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="wrap">
+    <div class="kicker">What you get</div>
+    <h2 class="title">Built for restoration teams, not analysts.</h2>
+    <div class="features">
+      <div class="feature"><div class="bar"></div><h3>Real-time push alerts</h3><p>A-tier structure fires hit your phone the moment they are verified. Quiet by design — only leads worth rolling on.</p></div>
+      <div class="feature"><div class="bar"></div><h3>Owner &amp; property data</h3><p>Publicly recorded owner name, property type, and appraised value attached to every lead. Know the job before you knock.</p></div>
+      <div class="feature"><div class="bar"></div><h3>Lead scoring</h3><p>Every incident is scored and tiered so your team triages in one glance instead of chasing smoke reports.</p></div>
+      <div class="feature"><div class="bar"></div><h3>Live incident map</h3><p>Every active lead on a dark, fast map of your metro. Tap a fire, get the full picture, navigate to it.</p></div>
+      <div class="feature"><div class="bar"></div><h3>Team pipeline</h3><p>Statuses, notes, and assignments built in. Mark a lead contacted in the field and the whole team sees it instantly.</p></div>
+      <div class="feature"><div class="bar"></div><h3>One Texas subscription</h3><p>Houston and Austin metros today. Every new Texas metro we launch is added to your plan at no extra cost.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="kicker">Pricing</div>
+    <h2 class="title">One plan. Every Texas metro.</h2>
+    <p class="lede">A single verified job pays for the year. Priced for professionals who close.</p>
+    <div class="pricing-card">
+      <div class="market">Texas</div>
+      <div class="price-row"><span class="price">$799</span><span class="per">/ month</span></div>
+      <ul>
+        <li><span class="check">✓</span> Houston &amp; Austin metros — new TX metros included</li>
+        <li><span class="check">✓</span> Unlimited verified leads with owner &amp; property data</li>
+        <li><span class="check">✓</span> Real-time push alerts and live map</li>
+        <li><span class="check">✓</span> Team statuses, notes, and pipeline</li>
+        <li><span class="check">✓</span> Cancel anytime — billed through Apple</li>
+      </ul>
+      <a class="btn-primary" href="https://apps.apple.com/app/id6763807357">Start in the app</a>
+      <p class="pricing-note">Auto-renewable subscription, charged to your Apple Account. Manage or cancel in Settings › Subscriptions.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Fire Claims Recovery LLC · Texas</span>
+    <div class="foot-links">
+      <a href="mailto:support@rangeralert.com">support@rangeralert.com</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
