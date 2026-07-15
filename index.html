@@ -3,13 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ranger Alert — Real-Time Fire Lead Intelligence</title>
-<meta name="description" content="A B2B tool for licensed restoration and claims businesses. Real-time locations of verified structure-fire incidents with public property context. Houston &amp; Austin — one Texas subscription.">
-<meta property="og:title" content="Ranger Alert — Real-Time Fire Incident Intelligence">
-<meta property="og:description" content="Be first to every structure fire. Verified incident locations with public property context, for qualified businesses.">
+<title>Ranger Alert — Real-Time Fire Damage Restoration Leads in Texas | Houston &amp; Austin</title>
+<meta name="description" content="Real-time structure-fire alerts for restoration contractors and insurance-claims professionals. Verified fire damage leads in Houston &amp; Austin with public property data. Plans from $199/month.">
+<meta property="og:title" content="Ranger Alert — Real-Time Fire Damage Restoration Leads in Texas">
+<meta property="og:description" content="Be first to every structure fire. Verified fire incident locations in Houston &amp; Austin with public property context, for licensed restoration and claims businesses. Plans from $199/month.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.rangeralert.com">
+<meta property="og:url" content="https://www.rangeralert.com/">
+<meta property="og:site_name" content="Ranger Alert">
+<meta property="og:image" content="https://www.rangeralert.com/app-feed.png">
+<meta property="og:image:width" content="390">
+<meta property="og:image:height" content="844">
+<meta property="og:image:alt" content="Ranger Alert iPhone app showing a live feed of verified Houston structure-fire leads">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ranger Alert — Real-Time Fire Damage Restoration Leads in Texas">
+<meta name="twitter:description" content="Verified structure-fire leads in Houston &amp; Austin for restoration and claims professionals. Plans from $199/month.">
+<meta name="twitter:image" content="https://www.rangeralert.com/app-feed.png">
 <link rel="canonical" href="https://www.rangeralert.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ranger Alert",
+  "url": "https://www.rangeralert.com/",
+  "installUrl": "https://apps.apple.com/us/app/ranger-alert/id6763807357",
+  "operatingSystem": "iOS",
+  "applicationCategory": "BusinessApplication",
+  "description": "Real-time structure-fire lead alerts for licensed restoration and insurance-claims businesses. Verified incident locations in Houston and Austin, Texas, with publicly-recorded property context.",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Texas Solo",
+      "price": "199.00",
+      "priceCurrency": "USD",
+      "description": "Full Houston & Austin fire-lead coverage for a single operator — 1 user, 1 device. Billed monthly through Apple."
+    },
+    {
+      "@type": "Offer",
+      "name": "Texas",
+      "price": "799.00",
+      "priceCurrency": "USD",
+      "description": "Full Houston & Austin fire-lead coverage for teams — up to 5 seats with shared pipeline. Billed monthly through Apple."
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fire Claims Recovery LLC",
+    "email": "fireclaimsrecovery@gmail.com",
+    "address": { "@type": "PostalAddress", "addressRegion": "TX", "addressCountry": "US" }
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
@@ -89,26 +132,7 @@
     padding: 14px; box-shadow: 0 40px 80px -32px rgba(0,0,0,0.7), 0 0 0 8px rgba(19,36,58,0.45);
   }
   .phone-screen { border-radius: 30px; overflow: hidden; background: var(--bg); border: 1px solid var(--border); }
-  .app-head { padding: 16px 16px 12px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
-  .app-head .city { font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
-  .app-head .live { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--success); text-transform: uppercase; letter-spacing: 0.08em; }
-  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); animation: pulse 1.8s ease-in-out infinite; }
-  @keyframes pulse { 50% { opacity: 0.35; } }
-  .lead-card { margin: 11px 12px 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 14px; }
-  .lead-card:last-child { margin-bottom: 13px; }
-  .lead-top { display: flex; align-items: center; gap: 8px; }
-  .tier {
-    font-size: 10.5px; font-weight: 800; padding: 2.5px 8px; border-radius: 6px; letter-spacing: 0.04em;
-  }
-  .tier-a { background: rgba(237,28,36,0.16); color: var(--accent-hover); border: 1px solid rgba(237,28,36,0.35); }
-  .tier-b { background: rgba(58,158,194,0.13); color: var(--cyan); border: 1px solid rgba(58,158,194,0.3); }
-  .sev { font-size: 11px; font-weight: 700; color: var(--sev-major); }
-  .lead-time { margin-left: auto; font-size: 11px; color: var(--muted-2); }
-  .lead-addr { margin-top: 8px; font-weight: 700; font-size: 14.5px; letter-spacing: -0.01em; }
-  .lead-meta { margin-top: 4px; font-size: 12px; color: var(--muted); }
-  .lead-owner { margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 12px; }
-  .lead-owner .k { color: var(--muted-2); }
-  .lead-owner .v { color: var(--text-dim); font-weight: 600; }
+  .phone-screen img { display: block; width: 100%; height: auto; }
 
   /* Sections */
   section { padding: 76px 0; }
@@ -129,9 +153,16 @@
   .feature .bar { width: 34px; height: 3px; border-radius: 2px; background: var(--accent); margin-bottom: 14px; }
 
   /* Pricing */
+  .pricing-grid { margin-top: 44px; display: grid; grid-template-columns: repeat(2, minmax(0, 460px)); gap: 20px; }
   .pricing-card {
-    margin-top: 44px; max-width: 460px;
     background: var(--surface); border: 1px solid var(--border-strong); border-radius: 20px; padding: 34px;
+    position: relative;
+  }
+  .pricing-card.featured { border-color: rgba(237,28,36,0.55); }
+  .plan-tag {
+    position: absolute; top: -11px; left: 30px;
+    background: var(--accent); color: #fff; font-size: 11px; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 7px;
   }
   .pricing-card .market { font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); }
   .price-row { margin-top: 12px; display: flex; align-items: baseline; gap: 8px; }
@@ -157,7 +188,7 @@
     .hero-ctas { justify-content: center; }
     .steps, .features { grid-template-columns: 1fr; }
     section { padding: 56px 0; }
-    .pricing-card { margin-left: auto; margin-right: auto; }
+    .pricing-grid { grid-template-columns: minmax(0, 460px); justify-content: center; }
   }
 </style>
 <script>
@@ -183,63 +214,23 @@
   <div>
     <h1>Be first to every <span class="accent">structure fire.</span></h1>
     <p class="sub">
-      A professional tool for licensed restoration and claims businesses.
-      Get the location of verified structure-fire incidents in real time, with
-      public property context — so your team knows where to focus first.
-      Houston &amp; Austin, one Texas subscription.
+      Real-time fire damage leads for licensed restoration contractors and
+      insurance-claims professionals. Get the location of verified structure-fire
+      incidents in Houston &amp; Austin the moment they happen, with public
+      property context — so your team knows where to focus first.
+      Plans from $199/month.
     </p>
     <div class="hero-ctas">
       <a class="btn-primary" href="mailto:fireclaimsrecovery@gmail.com?subject=Ranger%20Alert%20early%20access">Request early access</a>
       <a class="btn-ghost" href="#pricing">See pricing</a>
     </div>
-    <p class="hero-note">iPhone app · built for teams in the field</p>
+    <p class="hero-note">iPhone app · built for solo operators and teams in the field</p>
   </div>
   <div class="phone-col">
-    <div class="phone" role="img" aria-label="Ranger Alert app showing a live feed of fire leads">
+    <div class="phone">
       <div class="phone-screen">
-        <div class="app-head">
-          <span class="city">Houston</span>
-          <span class="live"><span class="live-dot"></span>Live</span>
-        </div>
-        <div class="lead-card">
-          <div class="lead-top">
-            <span class="tier tier-a">TIER A</span>
-            <span class="sev">2-Alarm</span>
-            <span class="lead-time">2 min ago</span>
-          </div>
-          <div class="lead-addr">4118 Bellfort Ave</div>
-          <div class="lead-meta">Single Family · Working structure fire</div>
-          <div class="lead-owner">
-            <span><span class="k">Built</span>&nbsp; <span class="v">1998</span></span>
-            <span><span class="k">Appraised</span>&nbsp; <span class="v">$412K</span></span>
-          </div>
-        </div>
-        <div class="lead-card">
-          <div class="lead-top">
-            <span class="tier tier-a">TIER A</span>
-            <span class="sev">Residential</span>
-            <span class="lead-time">14 min ago</span>
-          </div>
-          <div class="lead-addr">9207 Meadowglen Ln</div>
-          <div class="lead-meta">Townhome · Confirmed incident</div>
-          <div class="lead-owner">
-            <span><span class="k">Built</span>&nbsp; <span class="v">2004</span></span>
-            <span><span class="k">Appraised</span>&nbsp; <span class="v">$268K</span></span>
-          </div>
-        </div>
-        <div class="lead-card">
-          <div class="lead-top">
-            <span class="tier tier-b">TIER B</span>
-            <span class="sev" style="color:#FB923C">Commercial</span>
-            <span class="lead-time">31 min ago</span>
-          </div>
-          <div class="lead-addr">1550 W 43rd St</div>
-          <div class="lead-meta">Strip center · Units on scene</div>
-          <div class="lead-owner">
-            <span><span class="k">Built</span>&nbsp; <span class="v">1987</span></span>
-            <span><span class="k">Appraised</span>&nbsp; <span class="v">$1.1M</span></span>
-          </div>
-        </div>
+        <img src="/app-feed.png" width="390" height="844" fetchpriority="high"
+             alt="Ranger Alert iPhone app — live feed of verified Houston structure-fire leads with severity, property type, and appraised value">
       </div>
     </div>
   </div>
@@ -248,8 +239,8 @@
 <section id="how">
   <div class="wrap">
     <div class="kicker">How it works</div>
-    <h2 class="title">From incident to your phone in seconds.</h2>
-    <p class="lede">While your competition waits for word of mouth, Ranger Alert puts the lead in your hand while the trucks are still on scene.</p>
+    <h2 class="title">From structure fire to fire lead on your phone in seconds.</h2>
+    <p class="lede">While your competition waits for word of mouth, Ranger Alert puts the restoration lead in your hand while the trucks are still on scene.</p>
     <div class="steps">
       <div class="step">
         <div class="num">01</div>
@@ -273,14 +264,14 @@
 <section id="features" style="background: rgba(19,36,58,0.35); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
   <div class="wrap">
     <div class="kicker">What you get</div>
-    <h2 class="title">Built for restoration teams, not analysts.</h2>
+    <h2 class="title">Fire lead intelligence built for restoration pros, not analysts.</h2>
     <div class="features">
       <div class="feature"><div class="bar"></div><h3>Real-time push alerts</h3><p>A-tier structure fires hit your phone the moment they are verified. Quiet by design — only leads worth rolling on.</p></div>
       <div class="feature"><div class="bar"></div><h3>Location &amp; public property data</h3><p>The incident location plus publicly-recorded property context — type, year built, and appraised value. We do not provide owners' personal or contact information.</p></div>
       <div class="feature"><div class="bar"></div><h3>Lead scoring</h3><p>Every incident is scored and tiered so your team triages in one glance instead of chasing smoke reports.</p></div>
       <div class="feature"><div class="bar"></div><h3>Live incident map</h3><p>Every active lead on a dark, fast map of your metro. Tap a fire, get the full picture, navigate to it.</p></div>
       <div class="feature"><div class="bar"></div><h3>Team pipeline</h3><p>Statuses, notes, and assignments built in. Mark a lead contacted in the field and the whole team sees it instantly.</p></div>
-      <div class="feature"><div class="bar"></div><h3>One Texas subscription</h3><p>Houston and Austin metros today. Every new Texas metro we launch is added to your plan at no extra cost.</p></div>
+      <div class="feature"><div class="bar"></div><h3>Every Texas metro included</h3><p>Houston and Austin fire leads today. Every new Texas metro we launch is added to your plan at no extra cost — solo or team.</p></div>
     </div>
   </div>
 </section>
@@ -288,20 +279,36 @@
 <section id="pricing">
   <div class="wrap">
     <div class="kicker">Pricing</div>
-    <h2 class="title">One plan. Every Texas metro.</h2>
-    <p class="lede">A single verified job pays for the year. Priced for professionals who close.</p>
-    <div class="pricing-card">
-      <div class="market">Texas</div>
-      <div class="price-row"><span class="price">$799</span><span class="per">/ month</span></div>
-      <ul>
-        <li><span class="check">✓</span> Houston &amp; Austin metros — new TX metros included</li>
-        <li><span class="check">✓</span> Unlimited verified incidents with location &amp; public property data</li>
-        <li><span class="check">✓</span> Real-time push alerts and live map</li>
-        <li><span class="check">✓</span> Team statuses, notes, and pipeline</li>
-        <li><span class="check">✓</span> Cancel anytime — billed through Apple</li>
-      </ul>
-      <a class="btn-primary" href="mailto:fireclaimsrecovery@gmail.com?subject=Ranger%20Alert%20early%20access">Request early access</a>
-      <p class="pricing-note">Auto-renewable subscription, charged to your Apple Account. Manage or cancel in Settings › Subscriptions.</p>
+    <h2 class="title">Two plans. Same Texas fire leads.</h2>
+    <p class="lede">Solo operator or full crew — a single verified restoration job pays for the year. Priced for professionals who close.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="market">Texas Solo</div>
+        <div class="price-row"><span class="price">$199</span><span class="per">/ month</span></div>
+        <ul>
+          <li><span class="check">✓</span> Full Houston &amp; Austin fire-lead coverage — new TX metros included</li>
+          <li><span class="check">✓</span> Built for one operator — 1 user, 1 device at a time</li>
+          <li><span class="check">✓</span> Unlimited verified incidents with location &amp; public property data</li>
+          <li><span class="check">✓</span> Real-time push alerts and live map</li>
+          <li><span class="check">✓</span> Cancel anytime — billed through Apple</li>
+        </ul>
+        <a class="btn-primary" href="mailto:fireclaimsrecovery@gmail.com?subject=Ranger%20Alert%20early%20access%20—%20Texas%20Solo">Request early access</a>
+        <p class="pricing-note">Auto-renewable subscription, charged to your Apple Account. Manage or cancel in Settings › Subscriptions.</p>
+      </div>
+      <div class="pricing-card featured">
+        <div class="plan-tag">For teams</div>
+        <div class="market">Texas</div>
+        <div class="price-row"><span class="price">$799</span><span class="per">/ month</span></div>
+        <ul>
+          <li><span class="check">✓</span> Full Houston &amp; Austin fire-lead coverage — new TX metros included</li>
+          <li><span class="check">✓</span> Up to 5 agent seats · 2 devices signed in</li>
+          <li><span class="check">✓</span> Unlimited verified incidents with location &amp; public property data</li>
+          <li><span class="check">✓</span> Real-time push alerts, live map, and team pipeline — statuses, notes, assignments</li>
+          <li><span class="check">✓</span> Cancel anytime — billed through Apple</li>
+        </ul>
+        <a class="btn-primary" href="mailto:fireclaimsrecovery@gmail.com?subject=Ranger%20Alert%20early%20access%20—%20Texas%20Team">Request early access</a>
+        <p class="pricing-note">Auto-renewable subscription, charged to your Apple Account. Manage or cancel in Settings › Subscriptions.</p>
+      </div>
     </div>
   </div>
 </section>
