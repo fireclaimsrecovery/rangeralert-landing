@@ -152,6 +152,20 @@
   .feature p { margin-top: 7px; font-size: 13.5px; color: var(--muted); }
   .feature .bar { width: 34px; height: 3px; border-radius: 2px; background: var(--accent); margin-bottom: 14px; }
 
+  /* App gallery */
+  .gallery { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .gallery figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
+  .phone-sm {
+    width: 250px; border-radius: 34px; border: 1px solid var(--border-strong);
+    background: linear-gradient(180deg, #0A1B2E 0%, var(--bg) 100%);
+    padding: 10px; box-shadow: 0 30px 60px -28px rgba(0,0,0,0.7), 0 0 0 6px rgba(19,36,58,0.45);
+  }
+  .phone-sm .screen { border-radius: 24px; overflow: hidden; border: 1px solid var(--border); }
+  .phone-sm img { display: block; width: 100%; height: auto; }
+  .gallery figcaption { margin-top: 18px; text-align: center; max-width: 30ch; }
+  .gallery figcaption h3 { font-size: 16.5px; font-weight: 700; letter-spacing: -0.01em; }
+  .gallery figcaption p { margin-top: 6px; font-size: 13.5px; color: var(--muted); }
+
   /* Pricing */
   .pricing-grid { margin-top: 44px; display: grid; grid-template-columns: repeat(2, minmax(0, 460px)); gap: 20px; }
   .pricing-card {
@@ -186,7 +200,7 @@
     .hero { grid-template-columns: 1fr; padding: 56px 0 48px; text-align: center; }
     .hero p.sub { margin-left: auto; margin-right: auto; }
     .hero-ctas { justify-content: center; }
-    .steps, .features { grid-template-columns: 1fr; }
+    .steps, .features, .gallery { grid-template-columns: 1fr; }
     section { padding: 56px 0; }
     .pricing-grid { grid-template-columns: minmax(0, 460px); justify-content: center; }
   }
@@ -272,6 +286,46 @@
       <div class="feature"><div class="bar"></div><h3>Live incident map</h3><p>Every active lead on a dark, fast map of your metro. Tap a fire, get the full picture, navigate to it.</p></div>
       <div class="feature"><div class="bar"></div><h3>Team pipeline</h3><p>Statuses, notes, and assignments built in. Mark a lead contacted in the field and the whole team sees it instantly.</p></div>
       <div class="feature"><div class="bar"></div><h3>Every Texas metro included</h3><p>Houston and Austin fire leads today. Every new Texas metro we launch is added to your plan at no extra cost — solo or team.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="app">
+  <div class="wrap">
+    <div class="kicker">Inside the app</div>
+    <h2 class="title">Real screens. Real fire leads.</h2>
+    <p class="lede">Straight from the live app — the same feed, incident map, and property detail your team uses in the field. Nothing staged.</p>
+    <div class="gallery">
+      <figure>
+        <div class="phone-sm"><div class="screen">
+          <img src="/app-feed.png" width="390" height="844" loading="lazy"
+               alt="Ranger Alert live feed of verified Houston structure-fire leads with severity, property type, and appraised value">
+        </div></div>
+        <figcaption>
+          <h3>Live lead feed</h3>
+          <p>Verified structure-fire leads, scored by severity, with property type and appraised value at a glance.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <div class="phone-sm"><div class="screen">
+          <img src="/app-map.jpg" width="390" height="844" loading="lazy"
+               alt="Ranger Alert live incident map showing active fire leads across the Houston metro">
+        </div></div>
+        <figcaption>
+          <h3>Live incident map</h3>
+          <p>Every active fire lead across your metro. Tap a marker, get the full picture, navigate to the scene.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <div class="phone-sm"><div class="screen">
+          <img src="/app-detail.jpg" width="390" height="844" loading="lazy"
+               alt="Ranger Alert lead detail with satellite view, appraised property value, size, year built, and units on scene">
+        </div></div>
+        <figcaption>
+          <h3>Property detail</h3>
+          <p>Satellite view with public property context — appraised value, size, year built, and units on scene.</p>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
